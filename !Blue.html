@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🛒 AI Shopping Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #eff6ff;
+    --surface: #ffffff;
+    --blue: #1d4ed8;
+    --blue2: #3b82f6;
+    --blue3: #93c5fd;
+    --blue4: #dbeafe;
+    --text: #0c1a3a;
+    --text2: #4b6a9b;
+    --text3: #a0b8d8;
+    --font: 'Nunito', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+  }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 32px; background: #fff;
+    border-bottom: 1px solid rgba(29,78,216,0.1);
+    box-shadow: 0 2px 14px rgba(29,78,216,0.08);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 13px; }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #1d4ed8, #60a5fa);
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    font-size: 24px; box-shadow: 0 4px 14px rgba(29,78,216,0.35);
+  }
+  .logo-text { font-family: var(--font-serif); font-size: 21px; color: var(--text); line-height: 1.2; }
+  .logo-text small {
+    display: block; font-family: var(--font); font-size: 11px; font-weight: 700;
+    color: var(--blue2); letter-spacing: 0.8px; text-transform: uppercase;
+  }
+  .status-pill {
+    display: flex; align-items: center; gap: 6px; padding: 7px 16px;
+    background: var(--blue4); border: 1px solid rgba(29,78,216,0.2);
+    border-radius: 100px; font-size: 12px; color: var(--blue); font-weight: 700;
+  }
+  .dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .hero {
+    text-align: center; padding: 72px 24px 48px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.15) 0%, transparent 65%);
+    animation: fadeUp 0.6s ease;
+  }
+  .hero-emoji { font-size: 64px; display: block; margin-bottom: 18px; filter: drop-shadow(0 6px 18px rgba(29,78,216,0.3)); }
+  .hero h1 { font-family: var(--font-serif); font-size: 38px; color: var(--blue); margin-bottom: 14px; letter-spacing: -0.5px; }
+  .hero p { color: var(--text2); font-size: 16px; max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 40px; }
+  .chip {
+    padding: 9px 18px; background: #fff;
+    border: 1.5px solid rgba(29,78,216,0.15);
+    border-radius: 100px; font-size: 13px; color: var(--text2); font-weight: 600;
+    box-shadow: 0 2px 8px rgba(29,78,216,0.06); transition: all 0.2s; cursor: default;
+  }
+  .chip:hover {
+    border-color: var(--blue2); color: var(--blue);
+    background: var(--blue4); box-shadow: 0 4px 14px rgba(29,78,216,0.15);
+  }
+
+  .cta-bubble {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    color: white; border-radius: 100px; padding: 14px 32px;
+    font-size: 15px; font-weight: 800;
+    box-shadow: 0 6px 24px rgba(29,78,216,0.35);
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+  .divider {
+    height: 3px; max-width: 860px; margin: 0 auto;
+    background: linear-gradient(90deg, #1d4ed8, #60a5fa, #bfdbfe);
+    border-radius: 100px; opacity: 0.5;
+  }
+
+  .features {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px; max-width: 860px; margin: 48px auto 60px; padding: 0 24px;
+  }
+  .feature-card {
+    background: #fff; border-radius: 18px; padding: 24px 20px; text-align: center;
+    border: 1px solid rgba(29,78,216,0.08);
+    box-shadow: 0 2px 14px rgba(29,78,216,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(29,78,216,0.14);
+    border-color: rgba(59,130,246,0.3);
+  }
+  .feature-card .icon { font-size: 32px; margin-bottom: 12px; }
+  .feature-card h3 { font-size: 14px; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
+  .feature-card p { font-size: 12.5px; color: var(--text2); line-height: 1.5; }
+
+  footer {
+    text-align: center; padding: 28px; color: var(--text3);
+    font-size: 12px; border-top: 1px solid rgba(29,78,216,0.08);
+  }
+  footer span { color: var(--blue); font-weight: 700; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🛒</div>
+      <div class="logo-text">
+        AI Shopping Assistant
+        <small>Smart · Fast · Helpful</small>
+      </div>
+    </div>
+    <div class="status-pill"><span class="dot"></span>Online Now</div>
+  </header>
+
+  <div class="hero">
+    <span class="hero-emoji">🛒</span>
+    <h1>Your AI Shopping Assistant</h1>
+    <p>Find the best products, compare deals, and get personalized recommendations — all powered by AI, instantly.</p>
+    <div class="chips">
+      <span class="chip">🎁 Gift Ideas</span>
+      <span class="chip">📱 Tech Gadgets</span>
+      <span class="chip">👟 Fashion</span>
+      <span class="chip">💻 Laptops & PCs</span>
+      <span class="chip">🏠 Home & Kitchen</span>
+      <span class="chip">💄 Beauty</span>
+    </div>
+    <div class="cta-bubble">💬 Click the chat button below to get started!</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="icon">🔍</div>
+      <h3>Smart Search</h3>
+      <p>Ask in plain English and get tailored product suggestions instantly.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">⚖️</div>
+      <h3>Compare Products</h3>
+      <p>Side-by-side comparisons to help you pick the best option.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">💰</div>
+      <h3>Budget Friendly</h3>
+      <p>Tell me your budget and I'll find the best value picks for you.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">⭐</div>
+      <h3>Top Rated Only</h3>
+      <p>Recommendations based on reviews, ratings, and real user feedback.</p>
+    </div>
+  </div>
+
+  <footer>🛒 <span>AI Shopping Assistant</span> &nbsp;·&nbsp; Powered by Flowise AI &nbsp;·&nbsp; Always verify prices before purchasing</footer>
+
+  <script type="module">
+    import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js"
+    Chatbot.init({
+        chatflowid: "6b4bdd68-e83b-4848-9bdc-7844f42a9422",
+        apiHost: "https://cloud.flowiseai.com",
+    })
+  </script>
+
+</body>
+</html>
